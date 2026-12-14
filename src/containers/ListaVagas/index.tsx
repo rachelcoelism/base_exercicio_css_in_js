@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import FormVagas from '../../components/FormVagas'
-
+import styled from 'styled-components'
 import Vaga from '../../components/Vaga'
 
-import styles from './ListaVagas.module.css'
+type Props = {
+  filtro?: string
+}
 
-type Vaga = {
-  id: string
+type VagaItem = {
+  id: number
   titulo: string
   localizacao: string
   nivel: string
@@ -16,7 +16,19 @@ type Vaga = {
   requisitos: string[]
 }
 
-const vagas = [
+const VagasGrid = styled.ul`
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 16px;
+  margin-top: 32px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+const vagas: VagaItem[] = [
   {
     id: 1,
     titulo: 'Desenvolvedor front-end',
@@ -55,7 +67,7 @@ const vagas = [
     modalidade: 'clt',
     salarioMin: 4000,
     salarioMax: 5000,
-    requisitos: ['HTML', 'CSS', 'JavaScript', 'jQuery']
+    requisitos: ['HTML', 'CSS', 'Photoshop', 'Figma']
   },
   {
     id: 5,
@@ -65,7 +77,7 @@ const vagas = [
     modalidade: 'clt',
     salarioMin: 7000,
     salarioMax: 8000,
-    requisitos: ['HTML', 'CSS', 'JavaScript', 'jQuery']
+    requisitos: ['HTML', 'CSS', 'JavaScript', 'React']
   },
   {
     id: 6,
@@ -75,7 +87,7 @@ const vagas = [
     modalidade: 'pj',
     salarioMin: 12000,
     salarioMax: 15000,
-    requisitos: ['HTML', 'CSS', 'JavaScript', 'jQuery']
+    requisitos: ['HTML', 'CSS', 'JavaScript', 'React']
   },
   {
     id: 7,
@@ -85,21 +97,20 @@ const vagas = [
     modalidade: 'clt',
     salarioMin: 4000,
     salarioMax: 5000,
-    requisitos: ['HTML', 'CSS', 'JavaScript', 'jQuery']
+    requisitos: ['HTML', 'CSS', 'JavaScript', 'React']
   }
 ]
 
-const ListaVagas = () => {
-  const [filtro, setFiltro] = useState<string>('')
+const ListaVagas = ({ filtro = '' }: Props) => {
+  const termo = filtro.trim().toLocaleLowerCase()
 
-  const vagasFiltradas = vagas.filter(
-    (x) => x.titulo.toLocaleLowerCase().search(filtro) >= 0
+  const vagasFiltradas = vagas.filter((vaga) =>
+    vaga.titulo.toLocaleLowerCase().includes(termo)
   )
 
   return (
     <div>
-      <FormVagas aoPesquisar={(termo: string) => setFiltro(termo)} />
-      <ul className={styles.vagas}>
+      <VagasGrid>
         {vagasFiltradas.map((vag) => (
           <Vaga
             key={vag.id}
@@ -112,7 +123,7 @@ const ListaVagas = () => {
             requisitos={vag.requisitos}
           />
         ))}
-      </ul>
+      </VagasGrid>
     </div>
   )
 }
